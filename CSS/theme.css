@@ -1,0 +1,355 @@
+:root {
+  --bg-sidebar: #F3F4F6;
+  --bg-main: #FFFFFF;
+  --bg-hover: #E6E8EC;
+  --bg-active: #FFFFFF;
+  --accent-primary: #0077FF;
+  --text-primary: #1F2937;
+  --text-secondary: #374151;
+  --text-muted: #9CA3AF;
+  --badge-danger: #EF4444;
+  --border-color: #E5E7EB;
+  --sidebar-width: 240px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  display: flex;
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+/* --- БОКОВАЯ ПАНЕЛЬ (SIDEBAR) --- */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 12px 8px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  user-select: none;
+}
+
+/* Шапка с логотипом */
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 10px 12px;
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.brand-logo .brand-main {
+  color: var(--accent-primary);
+}
+
+.brand-logo .brand-sub {
+  color: #111827;
+  font-weight: 500;
+}
+
+.sidebar-more-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.sidebar-more-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Подзаголовок раздела ("ОПТИМАЛЬНАЯ") */
+.sidebar-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+/* Список навигации */
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  position: relative;
+}
+
+/* Состояние Hover */
+.nav-link:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* Состояние Active (Выбранный пункт) */
+.nav-link.active {
+  background-color: var(--bg-active);
+  color: var(--text-primary);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* Синяя полоска слева у активного пункта */
+.nav-link.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background-color: var(--accent-primary);
+  border-radius: 0 2px 2px 0;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: #4B5563;
+}
+
+.nav-link.active .nav-icon {
+  color: var(--text-primary);
+}
+
+.nav-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Счётчики и стрелки справа */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.badge-danger {
+  color: var(--badge-danger);
+  font-weight: 500;
+}
+
+.badge-muted {
+  color: var(--text-muted);
+}
+
+.nav-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+}
+
+/* Аватар пользователя в меню */
+.user-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* --- ВСПЛЫВАЮЩЕЕ ПОДМЕНЮ (POPOVER) --- */
+.nav-popover {
+  position: fixed;
+  left: 226px;
+  width: 240px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14), 0 0 1px rgba(0, 0, 0, 0.08);
+  padding: 8px;
+  z-index: 200;
+  display: none;
+  animation: popoverFade 0.15s ease-out;
+}
+
+.nav-popover.open {
+  display: block;
+}
+
+@keyframes popoverFade {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.popover-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: #F9FAFB;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  position: relative;
+}
+
+/* Синий индикатор слева у открытого поповера */
+.popover-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background-color: var(--accent-primary);
+  border-radius: 0 2px 2px 0;
+}
+
+/* Круглая кнопка закрытия справа от карточки */
+.popover-close {
+  position: absolute;
+  right: -36px;
+  top: 6px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: rgba(156, 163, 175, 0.45);
+  border: none;
+  color: #FFFFFF;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s;
+}
+
+.popover-close:hover {
+  background-color: rgba(107, 114, 128, 0.75);
+}
+
+.popover-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.popover-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 8px 44px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  transition: background-color 0.15s;
+}
+
+.popover-link:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.popover-link.active {
+  background-color: #EFF6FF;
+  color: var(--accent-primary);
+  font-weight: 500;
+}
+
+/* --- ОСНОВНАЯ РАБОЧАЯ ОБЛАСТЬ --- */
+.main-content {
+  margin-left: var(--sidebar-width);
+  flex: 1;
+  padding: 28px 36px;
+  max-width: 1200px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Базовая карточка для контента */
+.card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
