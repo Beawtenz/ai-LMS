@@ -19,7 +19,6 @@ const ICONS = {
   chevronRight: `<svg class="nav-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`
 };
 
-// Конфигурация пунктов меню (легко редактировать в одном месте)
 const MENU_ITEMS = [
   { id: "courses", label: "Курсы", icon: "courses", href: "index.html" },
   { id: "lessons", label: "Занятия", icon: "lessons", href: "#" },
@@ -72,13 +71,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const currentFile = window.location.pathname.split("/").pop() || "index.html";
 
-  // Создаём контейнер для всплывающего подменю
   const popover = document.createElement("div");
   popover.className = "nav-popover";
   popover.id = "nav-popover";
   document.body.appendChild(popover);
 
-  // Рендерим каркас сайдбара
   container.className = "sidebar";
   container.innerHTML = `
     <div class="sidebar-header">
@@ -101,7 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const li = document.createElement("li");
     li.className = "nav-item";
 
-    // Проверяем, активен ли сам пункт или один из его вложенных пунктов
     const isChildActive = item.children && item.children.some((c) => c.href === currentFile);
     const isActive = item.href === currentFile || isChildActive;
 
@@ -130,7 +126,6 @@ document.addEventListener("DOMContentLoaded", () => {
       </a>
     `;
 
-    // Если есть вложенные пункты — вешаем открытие Popover по клику
     if (item.children) {
       const link = li.querySelector(".nav-link");
       link.addEventListener("click", (e) => {
@@ -162,3 +157,31 @@ document.addEventListener("DOMContentLoaded", () => {
       <div class="popover-header">
         ${iconHtml}
         <span>${item.label}</span>
+        <button class="popover-close" id="popover-close-btn" title="Закрыть">×</button>
+      </div>
+      <ul class="popover-list">
+        ${childrenHtml}
+      </ul>
+    `;
+
+    const topPos = Math.min(rect.top - 8, window.innerHeight - 220);
+    popover.style.top = `${Math.max(12, topPos)}px`;
+    popover.classList.add("open");
+    document.getElementById("popover-close-btn").addEventListener("click", closePopover);
+  }
+
+  function closePopover() {
+    popover.classList.remove("open");
+  }
+
+  document.addEventListener("click", (e) => {
+    if (!popover.contains(e.target)) {
+      closePopover();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePopover();
+  });
+});
+
