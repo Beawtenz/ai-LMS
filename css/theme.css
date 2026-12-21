@@ -1,15 +1,16 @@
 :root {
-  --bg-sidebar: #F3F4F6;
+  --bg-sidebar: #EAEAEA;
   --bg-main: #FFFFFF;
-  --bg-hover: #E6E8EC;
+  --bg-hover: #DFDFE2;
   --bg-active: #FFFFFF;
-  --accent-primary: #0077FF;
-  --text-primary: #1F2937;
-  --text-secondary: #374151;
-  --text-muted: #9CA3AF;
+  --accent-primary: #0085F2;
+  --logo-saby: #0C94FF;
+  --text-primary: #333333;
+  --text-secondary: #333333;
+  --text-muted: #8991A9;
   --badge-danger: #EF4444;
-  --border-color: #E5E7EB;
-  --sidebar-width: 240px;
+  --border-color: #E0E0E0;
+  --sidebar-width: 200px;
 }
 
 * {
@@ -24,18 +25,17 @@ body {
   color: var(--text-primary);
   display: flex;
   min-height: 100vh;
-  font-size: 14px;
-  line-height: 1.4;
+  font-size: 15px;
+  line-height: 1.35;
 }
 
-/* --- БОКОВАЯ ПАНЕЛЬ (SIDEBAR) --- */
+/* --- БОКОВАЯ ПАНЕЛЬ (200px из Figma) --- */
 .sidebar {
   width: var(--sidebar-width);
   background-color: var(--bg-sidebar);
-  border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  padding: 12px 8px;
+  padding: 3px 4px 12px;
   position: fixed;
   top: 0;
   bottom: 0;
@@ -44,12 +44,14 @@ body {
   user-select: none;
 }
 
-/* Шапка с логотипом */
+/* Шапка с оригинальным логотипом Saby LMS */
 .sidebar-header {
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 10px 12px;
+  padding: 0 8px;
+  margin-bottom: 4px;
 }
 
 .brand-logo {
@@ -57,53 +59,54 @@ body {
   align-items: center;
   gap: 8px;
   text-decoration: none;
+}
+
+.brand-icon-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background-color: #F1F2F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-text {
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: -0.02em;
+  line-height: 1;
 }
 
-.brand-logo .brand-main {
-  color: var(--accent-primary);
+.brand-text .brand-main {
+  color: var(--logo-saby);
 }
 
-.brand-logo .brand-sub {
-  color: #111827;
-  font-weight: 500;
-}
-
-.sidebar-more-btn {
-  background: none;
-  border: none;
+.brand-text .brand-sub {
   color: var(--text-muted);
-  cursor: pointer;
-  padding: 4px;
-  border-radius: 6px;
-}
-
-.sidebar-more-btn:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
 }
 
 /* Подзаголовок раздела ("ОПТИМАЛЬНАЯ") */
 .sidebar-section-title {
+  height: 32px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 12px 10px;
+  gap: 14px;
+  padding: 0 14px;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   color: var(--text-muted);
 }
 
-/* Список навигации */
+/* Список навигации (высота строки 40px, gap 0) */
 .nav-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 0;
   overflow-y: auto;
   flex: 1;
 }
@@ -113,30 +116,29 @@ body {
 }
 
 .nav-link {
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px;
+  padding: 0 10px 0 12px;
   border-radius: 8px;
   text-decoration: none;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.12s ease;
   position: relative;
 }
 
 /* Состояние Hover */
 .nav-link:hover {
   background-color: var(--bg-hover);
-  color: var(--text-primary);
 }
 
 /* Состояние Active (Выбранный пункт) */
 .nav-link.active {
   background-color: var(--bg-active);
-  color: var(--text-primary);
   font-weight: 500;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 /* Синяя полоска слева у активного пункта */
@@ -160,27 +162,24 @@ body {
 }
 
 .nav-icon {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
-  color: #4B5563;
-}
-
-.nav-link.active .nav-icon {
-  color: var(--text-primary);
+  color: #333333;
 }
 
 .nav-label {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  font-size: 15px;
 }
 
 /* Счётчики и стрелки справа */
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   font-size: 13px;
 }
 
@@ -206,7 +205,7 @@ body {
   border-radius: 50%;
   background: linear-gradient(135deg, #F59E0B, #D97706);
   color: #fff;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -217,15 +216,15 @@ body {
 /* --- ВСПЛЫВАЮЩЕЕ ПОДМЕНЮ (POPOVER) --- */
 .nav-popover {
   position: fixed;
-  left: 226px;
-  width: 240px;
+  left: 192px;
+  width: 230px;
   background: #FFFFFF;
-  border-radius: 12px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14), 0 0 1px rgba(0, 0, 0, 0.08);
-  padding: 8px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14), 0 0 1px rgba(0, 0, 0, 0.08);
+  padding: 6px;
   z-index: 200;
   display: none;
-  animation: popoverFade 0.15s ease-out;
+  animation: popoverFade 0.14s ease-out;
 }
 
 .nav-popover.open {
@@ -244,19 +243,19 @@ body {
 }
 
 .popover-header {
+  height: 40px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 8px 12px;
+  padding: 0 12px;
   border-radius: 8px;
-  background-color: #F9FAFB;
+  background-color: #F5F6F8;
   font-weight: 500;
   color: var(--text-primary);
   margin-bottom: 4px;
   position: relative;
 }
 
-/* Синий индикатор слева у открытого поповера */
 .popover-header::before {
   content: "";
   position: absolute;
@@ -269,15 +268,14 @@ body {
   border-radius: 0 2px 2px 0;
 }
 
-/* Круглая кнопка закрытия справа от карточки */
 .popover-close {
   position: absolute;
-  right: -36px;
+  right: -34px;
   top: 6px;
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   border-radius: 50%;
-  background-color: rgba(156, 163, 175, 0.45);
+  background-color: rgba(137, 145, 169, 0.55);
   border: none;
   color: #FFFFFF;
   font-size: 16px;
@@ -290,7 +288,7 @@ body {
 }
 
 .popover-close:hover {
-  background-color: rgba(107, 114, 128, 0.75);
+  background-color: rgba(107, 114, 128, 0.85);
 }
 
 .popover-list {
@@ -301,19 +299,20 @@ body {
 }
 
 .popover-link {
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 12px 8px 44px;
+  padding: 0 12px 0 46px;
   border-radius: 8px;
   text-decoration: none;
-  color: var(--text-secondary);
-  transition: background-color 0.15s;
+  color: var(--text-primary);
+  font-size: 14px;
+  transition: background-color 0.12s;
 }
 
 .popover-link:hover {
-  background-color: var(--bg-hover);
-  color: var(--text-primary);
+  background-color: #F3F4F6;
 }
 
 .popover-link.active {
@@ -343,13 +342,14 @@ body {
 .page-subtitle {
   color: var(--text-muted);
   margin-top: 4px;
+  font-size: 14px;
 }
 
-/* Базовая карточка для контента */
 .card {
   background: #FFFFFF;
   border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 20px 24px;
   margin-bottom: 20px;
+  font-size: 14px;
 }
